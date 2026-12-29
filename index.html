@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SH-LINK BUSINESS | Tanzania Marketplace</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    color: #17243b;
+}
+
+header {
+    background: #071b3a;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #e5b94c;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-size: 14px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #071b3a, #173e70);
+    color: white;
+    padding: 85px 8%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 28px;
+}
+
+.button {
+    display: inline-block;
+    background: #e5b94c;
+    color: #071b3a;
+    padding: 14px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 5px;
+}
+
+section {
+    padding: 55px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.card h3 {
+    margin: 15px 0;
+    color: #071b3a;
+}
+
+.card p {
+    color: #666;
+    font-size: 14px;
+}
+
+.icon {
+    font-size: 45px;
+}
+
+.about {
+    background: white;
+    text-align: center;
+    line-height: 1.8;
+}
+
+footer {
+    background: #071b3a;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+footer a {
+    color: #e5b94c;
+    text-decoration: none;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    header {
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SH-LINK BUSINESS</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>Welcome to SH-LINK BUSINESS</h1>
+
+    <p>Connecting Buyers and Sellers Across Tanzania.</p>
+
+    <a href="#categories" class="button">Explore Products</a>
+
+    <a href="https://wa.me/255622942854"
+       class="button">Contact Us</a>
+</div>
+
+<section id="categories">
+
+    <div class="section-title">
+        <h2>Our Business Categories</h2>
+        <p>Find products and connect with sellers across Tanzania.</p>
+    </div>
+
+    <div class="categories">
+
+        <div class="card">
+            <div class="icon">📱</div>
+            <h3>Phones & Accessories</h3>
+            <p>Mobile phones and electronic accessories.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚗</div>
+            <h3>Vehicles</h3>
+            <p>Find cars and connect with vehicle sellers.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💄</div>
+            <h3>Beauty & Perfumes</h3>
+            <p>Cosmetics, perfumes and beauty products.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏗️</div>
+            <h3>Hardware & Building</h3>
+            <p>Construction materials and hardware products.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>About SH-LINK BUSINESS</h2>
+
+    <p>
+        SH-LINK BUSINESS is a marketplace designed to connect
+        buyers and sellers across Tanzania.
+
+        Our goal is to make finding and selling products easier,
+        faster and more convenient.
+    </p>
+</section>
+
+<section id="contact">
+    <div class="section-title">
+        <h2>Contact SH-LINK BUSINESS</h2>
+        <p>WhatsApp: 0622942854</p>
+
+        <a href="https://wa.me/255622942854"
+           class="button">Chat on WhatsApp</a>
+    </div>
+</section>
+
+<footer>
+    <p>SH-LINK BUSINESS</p>
+    <p>Connecting Buyers and Sellers Across Tanzania.</p>
+    <p>© 2026 SH-LINK BUSINESS. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
