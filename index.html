@@ -224,5 +224,116 @@ footer a {
     <p>© 2026 SH-LINK BUSINESS. All Rights Reserved.</p>
 </footer>
 
-</body>
+<!-- SH-LINK BUSINESS SELLER SYSTEM -->
+<section id="seller-area" style="background:#071b35;color:white;padding:30px 15px;text-align:center;">
+  <h2 style="color:#d4af37;">SH-LINK BUSINESS</h2>
+  <h3>Seller Registration</h3>
+
+  <form id="registerForm">
+    <input id="business" placeholder="Business Name" required><br><br>
+
+    <input id="phone" placeholder="Phone Number (+255...)" required><br><br>
+
+    <input id="category" placeholder="Business Category" required><br><br>
+
+    <input id="email" type="email" placeholder="Email Address" required><br><br>
+
+    <input id="password" type="password" placeholder="Password (minimum 8 characters)" minlength="8" required><br><br>
+
+    <button type="submit">Register as Seller</button>
+  </form>
+
+  <hr>
+
+  <h3>Seller Login</h3>
+
+  <form id="loginForm">
+    <input id="loginEmail" type="email" placeholder="Email Address" required><br><br>
+
+    <input id="loginPassword" type="password" placeholder="Password" required><br><br>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <p id="message"></p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://kyyynvieqhefefkiaoeh.supabase.co";
+sb_publishable_hh4JRKCojqC_LF-BBpr5Bw_5E5tXLrxconst SUPABASE_KEY = "WEKA_PUBLISHABLE_KEY_YAKO_HAPA";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const message = document.getElementById("message");
+
+document.getElementById("registerForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const business = document.getElementById("business").value;
+  const phone = document.getElementById("phone").value;
+  const category = document.getElementById("category").value;
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  message.textContent = "Registering...";
+
+  const { error } = await db.auth.signUp({
+    email,
+    password,
+    options: {
+      data: {
+        business_name: business,
+        phone: phone,
+        category: category
+      }
+    }
+  });
+
+  if (error) {
+    message.textContent = error.message;
+  } else {
+    message.textContent =
+      "Registration successful! Check your email to confirm your account. Your account is pending Admin approval.";
+  }
+});
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+
+  message.textContent = "Logging in...";
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  const { data: profile, error: profileError } = await db
+    .from("profiles")
+    .select("business_name,status")
+    .eq("id", data.user.id)
+    .single();
+
+  if (profileError) {
+    message.textContent = "Login successful, but profile could not be loaded.";
+    return;
+  }
+
+  message.textContent = profile.status === "approved"
+    ? "Welcome " + profile.business_name + "! Your account is approved."
+    : "Your account is pending Admin approval.";
+});
+</script></body>
 </html>
